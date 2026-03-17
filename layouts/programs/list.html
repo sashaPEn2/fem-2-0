@@ -1,0 +1,30 @@
+{{ define "main" }}
+<section class="section page-header-section">
+  <div class="container">
+    <p class="section-eyebrow">Образование</p>
+    <h1 class="section-title dark">Образовательные программы</h1>
+  </div>
+</section>
+<section class="section programs-section">
+  <div class="container">
+    <div class="programs-grid">
+      {{ range sort .Pages "Params.order" }}
+      <article class="program-card">
+        <div class="program-badge program-badge--{{ .Params.level }}">
+          {{ if eq .Params.level "bachelor" }}Бакалавриат · {{ .Params.duration }}
+          {{ else if eq .Params.level "master" }}Магистратура · {{ .Params.duration }}
+          {{ else if eq .Params.level "mba" }}MBA · {{ .Params.duration }}
+          {{ else if eq .Params.level "phd" }}Аспирантура · {{ .Params.duration }}
+          {{ end }}
+        </div>
+        <div class="program-body">
+          <h2 class="program-name">{{ .Title }}</h2>
+          {{ range first 3 .Params.features }}<p class="program-detail">{{ . }}</p>{{ end }}
+        </div>
+        <a href="{{ .Permalink }}" class="program-action">Подробнее о программе</a>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

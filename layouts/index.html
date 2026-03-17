@@ -1,0 +1,289 @@
+{{ define "main" }}
+{{ $hp := site.Data.homepage }}
+{{ $settings := site.Data.settings }}
+{{ $admission := site.Data.admission }}
+
+{{/* ── HERO ── */}}
+<section class="hero" aria-label="Приветственный баннер">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-pattern"></div>
+    <div class="hero-accent-line"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Факультет экономики и менеджмента</p>
+    <h1 class="hero-title">
+      {{ with $hp }}{{ .heroTitle1 }}{{ else }}Формируем{{ end }}<br>
+      <em>{{ with $hp }}{{ .heroTitle2 }}{{ else }}лидеров{{ end }}</em>
+    </h1>
+    <p class="hero-subtitle">{{ with $hp }}{{ .heroSubtitle }}{{ else }}экономики Беларуси{{ end }}</p>
+    <p class="hero-desc">{{ with $hp }}{{ .heroDescription }}{{ else }}Глубокая теоретическая подготовка и практические компетенции в области экономики, менеджмента и бизнес-администрирования.{{ end }}</p>
+    <div class="hero-actions">
+      <a href="/admission/" class="btn btn-primary">{{ with $hp }}{{ .heroCta1 }}{{ else }}Подать документы{{ end }}</a>
+      <a href="/programs/" class="btn btn-outline">{{ with $hp }}{{ .heroCta2 }}{{ else }}Узнать о программах{{ end }}</a>
+    </div>
+  </div>
+  {{ with $hp }}
+  {{ if .stats }}
+  <div class="hero-stats" aria-label="Ключевые показатели">
+    {{ range .stats }}
+    <div class="stat">
+      <span class="stat-num">{{ .value }}</span>
+      <span class="stat-label">{{ .label }}</span>
+    </div>
+    {{ end }}
+  </div>
+  {{ end }}
+  {{ end }}
+</section>
+
+{{/* ── ANNOUNCEMENT ── */}}
+{{ with $hp }}{{ if .announcement }}
+<div class="announce" role="alert">
+  <span class="announce-badge">Важно</span>
+  <span class="announce-text">{{ .announcement }}</span>
+  <a href="/admission/" class="announce-link">Подробнее →</a>
+</div>
+{{ end }}{{ end }}
+
+{{/* ── ABOUT ── */}}
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-header">
+          <p class="section-eyebrow">О факультете</p>
+          <h2 class="section-title">Академическое<br>превосходство с 1933 года</h2>
+        </div>
+        <p>Факультет экономики и менеджмента — <strong>один из старейших и крупнейших факультетов БГЭУ</strong>, занимающий лидирующие позиции в подготовке специалистов в области экономических наук.</p>
+        <p>Мы объединяем строгую научную методологию с актуальными требованиями бизнеса, готовя профессионалов, способных работать в условиях современной рыночной экономики.</p>
+        <div class="about-highlights">
+          <div class="highlight"><span class="highlight-icon" aria-hidden="true">🎓</span><div class="highlight-text"><strong>Аккредитация</strong>Государственная аккредитация Республики Беларусь</div></div>
+          <div class="highlight"><span class="highlight-icon" aria-hidden="true">🌍</span><div class="highlight-text"><strong>Международные связи</strong>Партнёрство с 30+ зарубежными вузами</div></div>
+          <div class="highlight"><span class="highlight-icon" aria-hidden="true">🔬</span><div class="highlight-text"><strong>Научные школы</strong>Ведущие исследовательские центры</div></div>
+          <div class="highlight"><span class="highlight-icon" aria-hidden="true">💼</span><div class="highlight-text"><strong>Трудоустройство</strong>92% выпускников в течение года</div></div>
+        </div>
+      </div>
+      <div class="about-visual" aria-hidden="true">
+        <div class="about-img-frame">
+          <div class="corner corner-tl"></div>
+          <div class="corner corner-br"></div>
+          <div class="about-img-inner">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="10" y="55" width="80" height="40" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+              <rect x="20" y="35" width="60" height="24" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+              <rect x="35" y="15" width="30" height="24" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+              <rect x="45" y="5" width="10" height="14" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+              <rect x="20" y="65" width="14" height="12" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+              <rect x="43" y="65" width="14" height="12" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+              <rect x="66" y="65" width="14" height="12" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+              <rect x="42" y="78" width="16" height="17" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.4)" stroke-width="0.5"/>
+            </svg>
+            <p class="img-caption">Главный корпус БГЭУ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ── DEPARTMENTS ── */}}
+<section class="section deps-section" id="departments">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Структура</p>
+      <h2 class="section-title">Кафедры факультета</h2>
+    </div>
+    <div class="deps-grid">
+      {{ $depts := where site.RegularPages "Section" "departments" }}
+      {{ range sort $depts "Params.order" }}
+      <article class="dep-card">
+        <span class="dep-num" aria-hidden="true">{{ printf "%02d" .Params.order }}</span>
+        <h3 class="dep-name"><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+        <p class="dep-desc">{{ .Params.excerpt }}</p>
+        <a href="{{ .Permalink }}" class="dep-arrow">Подробнее →</a>
+      </article>
+      {{ else }}
+      {{/* Fallback static content */}}
+      {{ $staticDeps := slice
+        (dict "n" "01" "name" "Кафедра экономической теории и истории экономических учений" "desc" "Фундаментальная экономическая подготовка, история и методология экономической науки")
+        (dict "n" "02" "name" "Кафедра менеджмента" "desc" "Стратегическое управление, организационное поведение, управление человеческими ресурсами")
+        (dict "n" "03" "name" "Кафедра маркетинга" "desc" "Маркетинговые стратегии, исследование рынков, цифровой маркетинг, брендинг")
+        (dict "n" "04" "name" "Кафедра национальной экономики и государственного управления" "desc" "Макроэкономическая политика, регулирование экономики")
+        (dict "n" "05" "name" "Кафедра бизнес-администрирования" "desc" "Предпринимательство, управление проектами, корпоративные финансы")
+        (dict "n" "06" "name" "Кафедра экономики предприятий и отраслей" "desc" "Микроэкономический анализ, экономика фирмы, отраслевые рынки")
+      }}
+      {{ range $staticDeps }}
+      <article class="dep-card">
+        <span class="dep-num" aria-hidden="true">{{ .n }}</span>
+        <h3 class="dep-name"><a href="/departments/">{{ .name }}</a></h3>
+        <p class="dep-desc">{{ .desc }}</p>
+        <a href="/departments/" class="dep-arrow">Подробнее →</a>
+      </article>
+      {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{/* ── PROGRAMS ── */}}
+<section class="section programs-section" id="programs">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Образование</p>
+      <h2 class="section-title dark">Образовательные программы</h2>
+    </div>
+    <div class="programs-grid">
+      {{ $progs := where site.RegularPages "Section" "programs" }}
+      {{ range sort $progs "Params.order" }}
+      <article class="program-card">
+        <div class="program-badge program-badge--{{ .Params.level }}">
+          {{ if eq .Params.level "bachelor" }}Бакалавриат · {{ .Params.duration }}
+          {{ else if eq .Params.level "master" }}Магистратура · {{ .Params.duration }}
+          {{ else if eq .Params.level "mba" }}MBA · {{ .Params.duration }}
+          {{ else if eq .Params.level "phd" }}Аспирантура · {{ .Params.duration }}
+          {{ end }}
+        </div>
+        <div class="program-body">
+          <h3 class="program-name">{{ .Title }}</h3>
+          {{ range first 3 .Params.features }}
+          <p class="program-detail">{{ . }}</p>
+          {{ end }}
+        </div>
+        <a href="{{ .Permalink }}" class="program-action">Подробнее о программе</a>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{/* ── NEWS ── */}}
+<section class="section news-section" id="news">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Новости</p>
+      <h2 class="section-title">Жизнь факультета</h2>
+    </div>
+    <div class="news-grid">
+      {{ $allNews := where site.RegularPages "Section" "news" }}
+      {{ $featured := where $allNews "Params.featured" true }}
+      {{ $latest := first 4 (sort $allNews "Date" "desc") }}
+      {{ $mainNews := index (cond (gt (len $featured) 0) $featured $latest) 0 }}
+
+      {{ with $mainNews }}
+      <article class="news-main">
+        <div class="news-main-img">
+          {{ with .Params.image }}
+          <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy" />
+          {{ else }}
+          <div class="news-main-img-placeholder" aria-hidden="true">
+            <div class="news-main-img-pattern"></div>
+          </div>
+          {{ end }}
+        </div>
+        <div class="news-main-body">
+          <p class="news-tag">{{ .Params.category | humanize }}</p>
+          <h3 class="news-main-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+          <p class="news-main-excerpt">{{ .Params.excerpt }}</p>
+          <time class="news-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>
+        </div>
+      </article>
+      {{ end }}
+
+      <div class="news-side">
+        {{ range after 1 (first 4 (sort $allNews "Date" "desc")) }}
+        <article class="news-item">
+          <p class="news-item-tag">{{ .Params.category | humanize }}</p>
+          <h4 class="news-item-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h4>
+          <time class="news-item-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>
+        </article>
+        {{ end }}
+      </div>
+    </div>
+    <a href="/news/" class="view-all">Все новости →</a>
+  </div>
+</section>
+
+{{/* ── ADMISSION ── */}}
+<section class="section admission-section" id="admission">
+  <div class="container">
+    <div class="admission-inner">
+      <div class="admission-text">
+        {{ with $admission }}
+        <p class="eyebrow">Поступление {{ .year }}</p>
+        <h2>{{ .title }}</h2>
+        <p>{{ .description }}</p>
+        {{ else }}
+        <p class="eyebrow">Поступление 2025</p>
+        <h2>Начните путь к успешной карьере</h2>
+        <p>Факультет экономики и менеджмента открывает двери для талантливых и целеустремлённых абитуриентов.</p>
+        {{ end }}
+        <a href="/admission/" class="btn btn-navy">Подать документы онлайн</a>
+      </div>
+      <ol class="admission-steps">
+        {{ with $admission }}
+        {{ range $i, $step := .steps }}
+        <li class="step">
+          <span class="step-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+          <div class="step-content">
+            <strong>{{ .title }}</strong>
+            <span>{{ .description }}</span>
+            {{ with .date }}<em class="step-date">{{ . }}</em>{{ end }}
+          </div>
+        </li>
+        {{ end }}
+        {{ else }}
+        {{ $steps := slice
+          (dict "t" "Ознакомьтесь с правилами приёма" "d" "Изучите условия поступления и перечень необходимых документов")
+          (dict "t" "Сдайте централизованные экзамены" "d" "Математика, русский/белорусский язык и профильный предмет")
+          (dict "t" "Подайте документы" "d" "Приём документов: с 12 июля по 25 июля 2025 года")
+          (dict "t" "Следите за конкурсными списками" "d" "Зачисление на бюджетные места: 28 июля 2025 года")
+        }}
+        {{ range $i, $s := $steps }}
+        <li class="step">
+          <span class="step-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+          <div class="step-content">
+            <strong>{{ .t }}</strong>
+            <span>{{ .d }}</span>
+          </div>
+        </li>
+        {{ end }}
+        {{ end }}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{{/* ── CONTACTS ── */}}
+<section class="section contacts-section" id="contacts">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Контакты</p>
+      <h2 class="section-title">Свяжитесь с нами</h2>
+    </div>
+    <div class="contacts-grid">
+      {{ $c := cond (and $settings $settings.contacts) $settings.contacts nil }}
+      <div class="contact-item">
+        <div class="contact-icon" aria-hidden="true">📍</div>
+        <p class="contact-label">Адрес</p>
+        <address class="contact-value">{{ with $c }}{{ .address }}{{ else }}г. Минск, пр-т Партизанский, 26<br>Корпус 3, каб. 310{{ end }}</address>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon" aria-hidden="true">📞</div>
+        <p class="contact-label">Телефон</p>
+        <p class="contact-value"><a href="tel:+375172098800">{{ with $c }}{{ .phone }}{{ else }}+375 (17) 209-88-00{{ end }}</a></p>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon" aria-hidden="true">✉️</div>
+        <p class="contact-label">Email</p>
+        <p class="contact-value"><a href="mailto:fem@bseu.by">{{ with $c }}{{ .email }}{{ else }}fem@bseu.by{{ end }}</a></p>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon" aria-hidden="true">🕐</div>
+        <p class="contact-label">Режим работы</p>
+        <p class="contact-value">{{ with $c }}{{ .workingHours }}{{ else }}Пн–Пт: 9:00–17:00<br>Сб: 9:00–13:00{{ end }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ end }}

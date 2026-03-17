@@ -1,0 +1,15 @@
+facultyName: "Факультет экономики и менеджмента"
+facultyShort: "ФЭМ"
+founded: 1933
+students: "4200+"
+dean: "Иванов Иван Иванович"
+deanTitle: "Декан факультета, д-р экон. наук, профессор"
+contacts:
+  address: "г. Минск, пр-т Партизанский, 26, корп. 3, каб. 310"
+  phone: "+375 (17) 209-88-00"
+  email: "fem@bseu.by"
+  workingHours: "Пн–Пт: 9:00–17:00, Сб: 9:00–13:00"
+social:
+  vk: "https://vk.com/bseu_fem"
+  telegram: "https://t.me/bseu_fem"
+  youtube: ""

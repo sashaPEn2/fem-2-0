@@ -1,0 +1,52 @@
+{{ define "main" }}
+<article class="section article-page">
+  <div class="container">
+    <header class="article-header">
+      <p class="section-eyebrow">Кафедры</p>
+      <h1 class="article-title">{{ .Title }}</h1>
+    </header>
+
+    {{ if or .Params.head .Params.phone .Params.email .Params.room }}
+    <div class="dept-info-grid">
+      {{ with .Params.head }}
+      <div class="dept-info-item">
+        <strong>Заведующий кафедрой</strong>
+        <p>{{ . }}</p>
+        {{ with $.Params.headTitle }}<p class="muted">{{ . }}</p>{{ end }}
+      </div>
+      {{ end }}
+      {{ with .Params.phone }}
+      <div class="dept-info-item">
+        <strong>Телефон</strong>
+        <p><a href="tel:{{ . }}">{{ . }}</a></p>
+      </div>
+      {{ end }}
+      {{ with .Params.email }}
+      <div class="dept-info-item">
+        <strong>Email</strong>
+        <p><a href="mailto:{{ . }}">{{ . }}</a></p>
+      </div>
+      {{ end }}
+      {{ with .Params.room }}
+      <div class="dept-info-item">
+        <strong>Аудитория</strong>
+        <p>{{ . }}</p>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{ with .Params.specializations }}
+    <div class="dept-specs">
+      <h2>Направления подготовки</h2>
+      <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+    {{ end }}
+
+    <div class="article-body">{{ .Content }}</div>
+    <footer class="article-footer">
+      <a href="/departments/" class="btn btn-outline-dark">← Все кафедры</a>
+    </footer>
+  </div>
+</article>
+{{ end }}

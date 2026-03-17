@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section class="section page-header-section">
+  <div class="container">
+    <p class="section-eyebrow">{{ .Section | humanize }}</p>
+    <h1 class="section-title">{{ .Title }}</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="generic-list">
+      {{ range .Pages }}
+      <article class="generic-list-item">
+        <h2><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+        {{ with .Params.excerpt }}<p>{{ . }}</p>{{ end }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,21 @@
+{{ define "main" }}
+<article class="section article-page">
+  <div class="container container--narrow">
+    <header class="article-header">
+      <p class="section-eyebrow">{{ .Section | humanize }}</p>
+      <h1 class="article-title">{{ .Title }}</h1>
+      {{ if not .Date.IsZero }}
+      <div class="article-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 января 2006" }}</time>
+      </div>
+      {{ end }}
+    </header>
+    <div class="article-body">
+      {{ .Content }}
+    </div>
+    <footer class="article-footer">
+      <a href="{{ .Parent.Permalink }}" class="btn btn-outline-dark">← Назад</a>
+    </footer>
+  </div>
+</article>
+{{ end }}

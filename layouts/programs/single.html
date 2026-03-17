@@ -1,0 +1,58 @@
+{{ define "main" }}
+<article class="section article-page">
+  <div class="container container--narrow">
+    <header class="article-header">
+      <div class="program-badge program-badge--{{ .Params.level }}">
+        {{ if eq .Params.level "bachelor" }}Бакалавриат · {{ .Params.duration }}
+        {{ else if eq .Params.level "master" }}Магистратура · {{ .Params.duration }}
+        {{ else if eq .Params.level "mba" }}MBA · {{ .Params.duration }}
+        {{ else if eq .Params.level "phd" }}Аспирантура · {{ .Params.duration }}
+        {{ end }}
+      </div>
+      <h1 class="article-title">{{ .Title }}</h1>
+      <p class="article-excerpt">{{ .Params.excerpt }}</p>
+    </header>
+
+    <div class="program-meta-grid">
+      {{ with .Params.forms }}
+      <div class="program-meta-item">
+        <strong>Форма обучения</strong>
+        <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      </div>
+      {{ end }}
+      {{ with .Params.funding }}
+      <div class="program-meta-item">
+        <strong>Основа обучения</strong>
+        <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      </div>
+      {{ end }}
+      {{ with .Params.passingScore }}
+      <div class="program-meta-item">
+        <strong>Проходной балл</strong>
+        <p>от {{ . }}</p>
+      </div>
+      {{ end }}
+      {{ with .Params.budgetPlaces }}
+      <div class="program-meta-item">
+        <strong>Бюджетных мест</strong>
+        <p>{{ . }}</p>
+      </div>
+      {{ end }}
+    </div>
+
+    {{ with .Params.features }}
+    <div class="program-features">
+      <h2>Особенности программы</h2>
+      <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    </div>
+    {{ end }}
+
+    <div class="article-body">{{ .Content }}</div>
+
+    <div class="program-cta">
+      <a href="/admission/" class="btn btn-primary">Подать документы</a>
+      <a href="/contacts/" class="btn btn-outline-dark">Задать вопрос</a>
+    </div>
+  </div>
+</article>
+{{ end }}

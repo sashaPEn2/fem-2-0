@@ -1,0 +1,67 @@
+{{ $settings := site.Data.settings }}
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="logo-area">
+          <div class="logo-emblem" aria-hidden="true">Э</div>
+          <div class="logo-text">
+            <span class="logo-title">Факультет экономики и менеджмента</span>
+            <span class="logo-subtitle">БГЭУ</span>
+          </div>
+        </div>
+        <p>Белорусский государственный экономический университет — ведущий экономический вуз Республики Беларусь.</p>
+        {{ with $settings }}
+        <div class="footer-social">
+          {{ with .social.vk }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="ВКонтакте">ВК</a>{{ end }}
+          {{ with .social.telegram }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="Telegram">TG</a>{{ end }}
+          {{ with .social.youtube }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="YouTube">YT</a>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+
+      <div class="footer-col">
+        <h3>Факультет</h3>
+        <nav aria-label="О факультете">
+          <a href="/about/">О факультете</a>
+          <a href="/about/#leadership">Руководство</a>
+          <a href="/about/#history">История</a>
+          <a href="/departments/">Кафедры</a>
+          <a href="/science/">Научная деятельность</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <h3>Образование</h3>
+        <nav aria-label="Образование">
+          <a href="/programs/#bachelor">Бакалавриат</a>
+          <a href="/programs/#master">Магистратура</a>
+          <a href="/programs/#mba">MBA</a>
+          <a href="/programs/#phd">Аспирантура</a>
+          <a href="/programs/#additional">Доп. образование</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <h3>Информация</h3>
+        <nav aria-label="Информация">
+          <a href="/admission/">Абитуриентам</a>
+          <a href="/students/">Студентам</a>
+          <a href="/schedule/">Расписание</a>
+          <a href="/news/">Новости</a>
+          <a href="/contacts/">Контакты</a>
+        </nav>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ now.Year }} Факультет экономики и менеджмента БГЭУ. Все права защищены.</p>
+      <p>
+        <a href="/privacy/">Политика конфиденциальности</a>
+        <a href="/sitemap.xml">Карта сайта</a>
+      </p>
+    </div>
+  </div>
+</footer>

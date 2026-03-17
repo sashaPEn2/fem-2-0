@@ -1,0 +1,50 @@
+baseURL = "https://fem.bseu.by/"
+languageCode = "ru"
+defaultContentLanguage = "ru"
+title = "Факультет экономики и менеджмента — БГЭУ"
+theme = ""
+
+[params]
+  description = "Факультет экономики и менеджмента Белорусского государственного экономического университета"
+  founded = "1933"
+  students = "4200+"
+  departments = "12"
+  address = "г. Минск, пр-т Партизанский, 26, корп. 3, каб. 310"
+  phone = "+375 (17) 209-88-00"
+  email = "fem@bseu.by"
+  workingHours = "Пн–Пт: 9:00–17:00"
+
+[menu]
+  [[menu.main]]
+    name = "О факультете"
+    url = "/about/"
+    weight = 1
+  [[menu.main]]
+    name = "Образование"
+    url = "/programs/"
+    weight = 2
+  [[menu.main]]
+    name = "Кафедры"
+    url = "/departments/"
+    weight = 3
+  [[menu.main]]
+    name = "Наука"
+    url = "/science/"
+    weight = 4
+  [[menu.main]]
+    name = "Студентам"
+    url = "/students/"
+    weight = 5
+  [[menu.main]]
+    name = "Новости"
+    url = "/news/"
+    weight = 6
+  [[menu.main]]
+    name = "Контакты"
+    url = "/contacts/"
+    weight = 7
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  department = "departments"

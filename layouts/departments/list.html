@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="section page-header-section">
+  <div class="container">
+    <p class="section-eyebrow">Структура</p>
+    <h1 class="section-title">Кафедры факультета</h1>
+  </div>
+</section>
+<section class="section deps-section">
+  <div class="container">
+    <div class="deps-grid">
+      {{ range sort .Pages "Params.order" }}
+      <article class="dep-card">
+        <span class="dep-num" aria-hidden="true">{{ printf "%02d" .Params.order }}</span>
+        <h2 class="dep-name"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+        <p class="dep-desc">{{ .Params.excerpt }}</p>
+        {{ with .Params.head }}<p class="dep-head">Зав. кафедрой: {{ . }}</p>{{ end }}
+        <a href="{{ .Permalink }}" class="dep-arrow">Подробнее →</a>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

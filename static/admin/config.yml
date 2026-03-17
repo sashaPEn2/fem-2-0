@@ -1,0 +1,254 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: static/images/uploads
+public_folder: /images/uploads
+
+locale: ru
+
+site_url: https://fem.bseu.by
+display_url: https://fem.bseu.by
+logo_url: https://fem.bseu.by/images/logo.png
+
+publish_mode: editorial_workflow
+
+collections:
+
+  # ─── НОВОСТИ ─────────────────────────────────────────────────────────────
+  - name: news
+    label: Новости
+    label_singular: Новость
+    folder: content/news
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: news/{{slug}}
+    fields:
+      - { label: Заголовок, name: title, widget: string }
+      - { label: Дата публикации, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+      - label: Рубрика
+        name: category
+        widget: select
+        options:
+          - { label: Достижения, value: achievements }
+          - { label: Наука, value: science }
+          - { label: Образование, value: education }
+          - { label: Карьера, value: career }
+          - { label: Мероприятия, value: events }
+          - { label: Международное сотрудничество, value: international }
+      - { label: Краткое описание, name: excerpt, widget: text, hint: "Краткий анонс (150–200 символов)" }
+      - { label: Обложка, name: image, widget: image, required: false, hint: "Рекомендуемый размер: 1200×630px" }
+      - { label: Автор, name: author, widget: string, required: false, default: "Пресс-служба факультета" }
+      - { label: Закреплена, name: featured, widget: boolean, default: false, hint: "Отображать в главном баннере новостей" }
+      - { label: Текст новости, name: body, widget: markdown }
+
+  # ─── КАФЕДРЫ ─────────────────────────────────────────────────────────────
+  - name: departments
+    label: Кафедры
+    label_singular: Кафедра
+    folder: content/departments
+    create: true
+    slug: "{{slug}}"
+    preview_path: departments/{{slug}}
+    fields:
+      - { label: Название кафедры, name: title, widget: string }
+      - { label: Порядковый номер, name: order, widget: number, value_type: int, min: 1, max: 20 }
+      - { label: Краткое название, name: shortName, widget: string, hint: "Например: «Каф. менеджмента»" }
+      - { label: Аббревиатура, name: abbreviation, widget: string, hint: "Например: КМ", required: false }
+      - { label: Описание (краткое), name: excerpt, widget: text }
+      - { label: Заведующий кафедрой, name: head, widget: string }
+      - { label: Должность заведующего, name: headTitle, widget: string, default: "Заведующий кафедрой, д-р экон. наук, профессор" }
+      - { label: Фото заведующего, name: headPhoto, widget: image, required: false }
+      - { label: Телефон кафедры, name: phone, widget: string, required: false }
+      - { label: Email кафедры, name: email, widget: string, required: false }
+      - { label: Аудитория, name: room, widget: string, required: false, hint: "Например: каб. 412, корп. 3" }
+      - label: Направления подготовки
+        name: specializations
+        widget: list
+        field: { label: Направление, name: item, widget: string }
+        required: false
+      - { label: Описание кафедры (полное), name: body, widget: markdown }
+
+  # ─── ОБРАЗОВАТЕЛЬНЫЕ ПРОГРАММЫ ───────────────────────────────────────────
+  - name: programs
+    label: Образовательные программы
+    label_singular: Программа
+    folder: content/programs
+    create: true
+    slug: "{{slug}}"
+    preview_path: programs/{{slug}}
+    fields:
+      - { label: Название программы, name: title, widget: string }
+      - { label: Порядковый номер, name: order, widget: number, value_type: int }
+      - label: Уровень образования
+        name: level
+        widget: select
+        options:
+          - { label: Бакалавриат, value: bachelor }
+          - { label: Магистратура, value: master }
+          - { label: MBA, value: mba }
+          - { label: Аспирантура, value: phd }
+          - { label: Дополнительное образование, value: additional }
+      - { label: Срок обучения, name: duration, widget: string, hint: "Например: 4 года" }
+      - label: Форма обучения
+        name: forms
+        widget: select
+        multiple: true
+        options:
+          - { label: Дневная, value: full-time }
+          - { label: Заочная, value: part-time }
+          - { label: Вечерняя, value: evening }
+          - { label: Дистанционная, value: distance }
+      - label: Основа обучения
+        name: funding
+        widget: select
+        multiple: true
+        options:
+          - { label: Бюджетная, value: budget }
+          - { label: Платная, value: paid }
+      - { label: Проходной балл (примерный), name: passingScore, widget: number, required: false, hint: "Последнего зачисленного за прошлый год" }
+      - { label: Кол-во бюджетных мест, name: budgetPlaces, widget: number, required: false }
+      - { label: Вступительные испытания, name: exams, widget: text, required: false }
+      - { label: Описание программы, name: excerpt, widget: text }
+      - label: Особенности программы
+        name: features
+        widget: list
+        field: { label: Особенность, name: item, widget: string }
+        required: false
+      - { label: Подробное описание, name: body, widget: markdown }
+
+  # ─── ПРЕПОДАВАТЕЛИ ────────────────────────────────────────────────────────
+  - name: staff
+    label: Преподаватели
+    label_singular: Преподаватель
+    folder: content/staff
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: ФИО, name: title, widget: string }
+      - { label: Должность, name: position, widget: string }
+      - label: Кафедра
+        name: department
+        widget: relation
+        collection: departments
+        search_fields: [title]
+        value_field: title
+        display_fields: [title]
+      - label: Учёная степень
+        name: degree
+        widget: select
+        required: false
+        options:
+          - { label: Доктор экономических наук, value: dsc }
+          - { label: Кандидат экономических наук, value: csc }
+          - { label: Без степени, value: none }
+      - label: Учёное звание
+        name: rank
+        widget: select
+        required: false
+        options:
+          - { label: Профессор, value: professor }
+          - { label: Доцент, value: associate-professor }
+          - { label: Старший преподаватель, value: senior-lecturer }
+          - { label: Преподаватель, value: lecturer }
+          - { label: Ассистент, value: assistant }
+      - { label: Фото, name: photo, widget: image, required: false }
+      - { label: Email, name: email, widget: string, required: false }
+      - { label: Научные интересы, name: interests, widget: text, required: false }
+      - { label: Основные публикации, name: publications, widget: markdown, required: false }
+
+  # ─── МЕРОПРИЯТИЯ ─────────────────────────────────────────────────────────
+  - name: events
+    label: Мероприятия
+    label_singular: Мероприятие
+    folder: content/events
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: Название, name: title, widget: string }
+      - { label: Дата начала, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm", date_format: "DD.MM.YYYY", time_format: "HH:mm" }
+      - { label: Дата окончания, name: endDate, widget: datetime, format: "YYYY-MM-DD HH:mm", date_format: "DD.MM.YYYY", time_format: "HH:mm", required: false }
+      - label: Тип мероприятия
+        name: type
+        widget: select
+        options:
+          - { label: Конференция, value: conference }
+          - { label: Семинар, value: seminar }
+          - { label: Олимпиада, value: olympiad }
+          - { label: День открытых дверей, value: open-day }
+          - { label: Ярмарка вакансий, value: job-fair }
+          - { label: Лекция, value: lecture }
+          - { label: Прочее, value: other }
+      - { label: Место проведения, name: location, widget: string, required: false }
+      - { label: Описание, name: excerpt, widget: text }
+      - { label: Обложка, name: image, widget: image, required: false }
+      - { label: Подробная информация, name: body, widget: markdown }
+      - { label: Ссылка на регистрацию, name: registrationUrl, widget: string, required: false }
+
+  # ─── НАСТРОЙКИ САЙТА ─────────────────────────────────────────────────────
+  - name: settings
+    label: Настройки сайта
+    files:
+
+      - name: general
+        label: Общие настройки
+        file: data/settings.yaml
+        fields:
+          - { label: Название факультета, name: facultyName, widget: string }
+          - { label: Краткое название, name: facultyShort, widget: string }
+          - { label: Год основания, name: founded, widget: number }
+          - { label: Количество студентов, name: students, widget: string }
+          - { label: Декан, name: dean, widget: string }
+          - { label: Должность декана, name: deanTitle, widget: string }
+          - { label: Фото декана, name: deanPhoto, widget: image, required: false }
+          - label: Контакты
+            name: contacts
+            widget: object
+            fields:
+              - { label: Адрес, name: address, widget: string }
+              - { label: Телефон, name: phone, widget: string }
+              - { label: Email, name: email, widget: string }
+              - { label: Режим работы, name: workingHours, widget: string }
+          - label: Социальные сети
+            name: social
+            widget: object
+            fields:
+              - { label: ВКонтакте, name: vk, widget: string, required: false }
+              - { label: Telegram, name: telegram, widget: string, required: false }
+              - { label: YouTube, name: youtube, widget: string, required: false }
+
+      - name: homepage
+        label: Главная страница
+        file: data/homepage.yaml
+        fields:
+          - { label: Заголовок баннера (строка 1), name: heroTitle1, widget: string }
+          - { label: Заголовок баннера (строка 2, акцент), name: heroTitle2, widget: string }
+          - { label: Подзаголовок, name: heroSubtitle, widget: string }
+          - { label: Описание, name: heroDescription, widget: text }
+          - { label: Текст кнопки 1, name: heroCta1, widget: string, default: "Подать документы" }
+          - { label: Текст кнопки 2, name: heroCta2, widget: string, default: "Узнать о программах" }
+          - label: Статистика
+            name: stats
+            widget: list
+            fields:
+              - { label: Значение, name: value, widget: string }
+              - { label: Подпись, name: label, widget: string }
+          - { label: Текст объявления, name: announcement, widget: string, required: false }
+
+      - name: admission
+        label: Приём документов
+        file: data/admission.yaml
+        fields:
+          - { label: Год приёма, name: year, widget: number }
+          - { label: Заголовок секции, name: title, widget: string }
+          - { label: Описание, name: description, widget: text }
+          - label: Этапы поступления
+            name: steps
+            widget: list
+            fields:
+              - { label: Заголовок этапа, name: title, widget: string }
+              - { label: Описание этапа, name: description, widget: string }
+              - { label: Дата, name: date, widget: string, required: false }
+          - { label: Приём открыт, name: isOpen, widget: boolean, default: true }
+          - { label: Дата начала приёма, name: startDate, widget: string }
+          - { label: Дата окончания приёма, name: endDate, widget: string }

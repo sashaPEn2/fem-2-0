@@ -1,0 +1,33 @@
+{{ define "main" }}
+<section class="section page-header-section">
+  <div class="container">
+    <p class="section-eyebrow">Новости</p>
+    <h1 class="section-title">Жизнь факультета</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="news-list-grid">
+      {{ range sort .Pages "Date" "desc" }}
+      <article class="news-list-card">
+        {{ with .Params.image }}
+        <a href="{{ $.Permalink }}" class="news-list-img">
+          <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy" />
+        </a>
+        {{ end }}
+        <div class="news-list-body">
+          <p class="news-tag">{{ .Params.category | humanize }}</p>
+          <h2 class="news-list-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h2>
+          <p class="news-list-excerpt">{{ .Params.excerpt }}</p>
+          <div class="news-list-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>
+            {{ with .Params.author }}<span>{{ . }}</span>{{ end }}
+          </div>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

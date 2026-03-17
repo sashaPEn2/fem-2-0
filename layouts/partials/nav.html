@@ -1,0 +1,23 @@
+<nav class="main-nav" role="navigation" aria-label="Основная навигация">
+  <div class="nav-inner">
+    <a href="/" class="logo-area" aria-label="На главную">
+      <div class="logo-emblem" aria-hidden="true">Э</div>
+      <div class="logo-text">
+        <span class="logo-title">Факультет экономики и менеджмента</span>
+        <span class="logo-subtitle">БГЭУ · Основан в 1933 году</span>
+      </div>
+    </a>
+
+    <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="nav-menu" role="list">
+      {{ range site.Menus.main }}
+      <li class="{{ if eq $.RelPermalink .URL }}active{{ end }}">
+        <a href="{{ .URL }}">{{ .Name }}</a>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</nav>
